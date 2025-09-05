@@ -35,13 +35,13 @@ La philosophie de ce déploiement est de construire une **image Docker immuable*
 1.  **Se connecter au registre de conteneurs de GitHub :**
     Ouvrez un terminal et lancez cette commande. Utilisez votre nom d'utilisateur GitHub et votre **Personal Access Token** comme mot de passe.
     ```bash
-    docker login ghcr.io -u smaxx73
+    docker login ghcr.io -u automathproject
     ```
 
 ### Sur votre VPS :
 1.  **Cloner le dépôt du projet :**
     ```bash
-    git clone https://github.com/smaxx73/openyourmath.git openyourmath-v2
+    git clone https://github.com/automathproject/openyourmath.git openyourmath-v2
     cd openyourmath-v2
     ```
 
@@ -93,10 +93,10 @@ Ce processus est à suivre à chaque fois que vous souhaitez déployer une nouve
     VERSION=2.0.0
 
     # Construire l'image avec le tag de la nouvelle version
-    docker build -t ghcr.io/smaxx73/openyourmath:$VERSION .
+    docker build -t ghcr.io/automathproject/openyourmath:$VERSION .
 
     # Pousser l'image vers le registre de GitHub
-    docker push ghcr.io/smaxx73/openyourmath:$VERSION
+    docker push ghcr.io/automathproject/openyourmath:$VERSION
     ```
     Le build doit être très rapide car il ne fait qu'assembler les fichiers déjà générés.
 
@@ -109,7 +109,7 @@ Ce processus est à suivre à chaque fois que vous souhaitez déployer une nouve
 
 2.  **Aller dans le dossier du projet :**
     ```bash
-    cd /home/smaxx73/openyourmath-v2
+    cd /home/automathproject/openyourmath-v2
     ```
 
 3.  **Mettre à jour la configuration pour utiliser la nouvelle image :**
@@ -121,7 +121,7 @@ Ce processus est à suivre à chaque fois que vous souhaitez déployer une nouve
     ```yaml
     # ...
     app:
-      image: ghcr.io/smaxx73/openyourmath:2.0.0 # <-- Mettre à jour la version ici
+      image: ghcr.io/automathproject/openyourmath:2.0.0 # <-- Mettre à jour la version ici
     # ...
     ```
 
